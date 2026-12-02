@@ -1,0 +1,4 @@
+Three terminals: 4905 profiles, 649761 admissible pairs.
+Excluded by pairwise intersection bounds: 185256 pairs.
+Excluded earlier by label prices: 33568 pairs.
+PASS: all remaining nineteen-point cases.

@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The nineteen-point case of Wiesner's powerset partition game},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The nineteen-point case of Wiesner's powerset partition game}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Wiesner's powerset partition conjecture on nineteen points.
+A bound on the common residual points of two reachable prefixes
+strengthens the finite verification for three-terminal covers.
+The certificate considers 4905 cover types.
+\end{abstract}
+
+\section{Game and preliminary bounds}
+
+The nonempty subsets of a nonempty finite set $V$ are partitioned
+into $m$ nonempty blocks. A play begins with any point. A block
+is active when one of its members meets the chosen set. At each
+subsequent step choose a point from a member of an active block
+that avoids all chosen points. The score at a terminal play
+is the number of active blocks. Wiesner asks whether some such
+play reaches $\lceil m/2\rceil$~\cite{wiesner}.
+
+\begin{theorem}
+The target is attainable for every partition on nineteen points.
+With the earlier result, it holds on all nonempty ground sets
+of size at most nineteen~\cite{eighteen}.
+\end{theorem}
+
+In this proof $n=19$ and $N=2^{19}-1$. For a member $S$ let
+$U(S)$ be the union of its block, and put
+$W^\circ=\sum_{S\ne\varnothing}|U(S)\setminus S|$. There are at most
+$m$ members of distance zero from their block union, and at most
+$19m$ members of distance one, obtained by removing one point.
+Thus
+\[
+ W^\circ\ge N-m,\qquad W^\circ\ge 2N-21m.
+\]
+After $k$ choices, each inactive block has a distinct nonempty
+member in the remaining $19-k$ points. Thus a $k$-point prefix
+suffices when $m\ge T_k=2^{20-k}-2$.
+
+For a start $x$, the witnesses $\mathcal F_x$ are the nonempty
+sets $S$ with $x\in U(S)\setminus S$. A set $T\subseteq V\setminus\{x\}$
+is shattered by $\mathcal F_x$ if every subset of $T$ occurs as
+$S\cap T$ for some $S\in\mathcal F_x$. The singleton traces give
+successive legal moves selecting $T$ after $x$, and the empty
+trace has a nonempty witness permitting one additional move.
+Therefore if there is no $k$-point prefix, every shattered
+pair $(x,T)$ satisfies $|T|\le k-3$. The two-layer induction
+for shattering, recorded in the earlier proof~\cite[Section 2]{fifteen},
+bounds $|\mathcal F_x|$ by its number of shattered sets. Summing
+in $x$ gives $W^\circ\le19\sum_{d=0}^{k-3}\binom{18}{d}$.
+
+If $m\ge T_2=262142$, any block with two distinct members
+$A,B$, ordered so $A\setminus B\ne\varnothing$, gives a
+two-point prefix by choosing in $A\setminus B$ and then in $B$.
+If all blocks are singletons, the first move activates $2^{18}$
+blocks. For the remaining dense ranges the lower bound at
+the upper endpoint is larger than the upper bound for a
+missing $k$-point prefix:
+\[
+\begin{array}{c|r|r|r}
+ k & m & \text{lower bound} &\text{upper bound without }k\text{ steps}\\\hline
+3&131070\text{--}262141&262146&19\\
+4&65534\text{--}131069&393218&361\\
+5&32766\text{--}65533&458754&3268\\
+6&16382\text{--}32765&491522&18772\\
+7&8190\text{--}16381&704573&76912\\
+8&4094\text{--}8189&876605&239704\\
+9&2046\text{--}4093&962621&592420
+\end{array}
+\]
+The lower bound in each row is the larger of $N-m$ and
+$2N-21m$ at $m=T_{k-1}-1$. This proves the case $m\ge2046$.
+
+\section{Reducing to three terminals and at most 1021 blocks}
+
+Let $q$ be the minimum number of reachable terminal sets
+covering $V$. This number exists because every point may be
+chosen first and every prefix extends to a terminal. If
+$q\le2$, each block is active in a covering terminal, so
+one of these terminals attains the target. Assume a counterexample.
+Then $q\ge3$, $m\le2045$, and each reachable prefix has score at most
+$t=\lfloor(m-1)/2\rfloor$ because activations persist to the terminal.
+
+Let $\mathcal D$ contain every subset of every reachable prefix.
+No fewer than $q$ of its members cover $V$, and its union is
+$V$. The map $(x,T)\mapsto(\{x\}\cup T,x)$ sends shattered pairs
+injectively to members of $\mathcal D$ with a marked point. By
+the rank-sum inequality for downward closed families~\cite[Lemma 2]{fifteen},
+\[
+ W^\circ\le\sum_{P\in\mathcal D}|P|
+             \le \tfrac12|\mathcal D|\log_2|\mathcal D|.
+\]
+For $q\ge5$, Brace and Daykin's theorem with cover size four
+gives $|\mathcal D|\le 6\cdot2^{14}<2^{17}$~\cite{bd}.
+Thus $W^\circ<835584$, whereas $W^\circ\ge 2N-21\cdot2045=1005629$.
+
+For a minimum terminal cover, each terminal has a distinct private
+point, since removing a terminal without a private point preserves the cover.
+The signature $I$ of a block comprises the covering terminals
+it intersects. Each member of the block meets exactly those
+terminals: a terminal meeting one block member and missing
+another would allow a move. The union of the block therefore has
+size $s\le n-q+|I|$, and the sum of signature sizes across blocks
+is at most $qt$.
+
+The loss from a baseline of three witnesses per member of
+a block is at most $f(s)=3+2s+\binom{s}{2}$, since members
+of distances $0,1,2$ from a union of size $s$ are obtained by
+deleting $0,1,2$ points respectively. The function $f$
+is increasing and $f(s+1)-f(s)=s+2\le20$ for $s\le18$.
+For $q=4$ we have $f(16)=155$, so
+\[
+ W^\circ\ge 3N-155m-20(4t-m)\ge 3N-175m+40.
+\]
+When $m\le509$ this is at least $1483826$. The covering bound
+with cover size three gives $|\mathcal D|\le 5\cdot2^{15}<2^{35/2}$,
+hence $W^\circ<1433600$, a contradiction.
+
+For $q=4$ and $m\ge510$, a $k$-point prefix suffices with
+$k=11$ for $510\le m\le1021$ and $k=10$ for $1022\le m\le2045$.
+For fixed $d=|T|$, the residuals $V\setminus(\{x\}\cup T)$
+of shattered pairs are three-wise intersecting, as the
+corresponding three prefixes cannot cover $V$. Each residual
+of size $s=18-d$ accounts for at most $d+1$ starts.
+When $d=6,7,8$, we have $3s\le38$, so the intersection theorem
+of Frankl and Tokushige applied to three copies of the family
+bounds the number of residuals by $\binom{18}{s-1}$~\cite{frankl}.
+For $d\le5$ use the unrestricted count $19\binom{18}{d}$.
+The resulting upper bounds on $W^\circ$ are $1250116$ for $d\le8$
+and $812536$ for $d\le7$. The first is below $1394226$, the
+lower bound $3N-175m+40$ at $m=1021$. The second is below
+$1005629$, the lower bound $2N-21m$ at $m=2045$.
+
+For $q=3$, $f(17)=173$ gives
+\[
+ W^\circ\ge3N-173m-20(3t-m)\ge3N-183m+30.
+\]
+The second inequality uses $t\le(m-1)/2$. For $1022\le m\le2045$,
+this is at least $1198656$, above the no-ten-step upper
+bound $19\sum_{d=0}^7\binom{18}{d}=1197076$.
+It remains to treat $q=3$ and $m\le1021$.
+
+\section{Three-terminal profiles and savings}
+
+We use the notation and bounds of the seventeen-point
+proof~\cite[Sections 4 and 5]{seventeen}. Write $\tau(x)$ for
+the labels of the covering terminals containing $x$, and
+$V_I=\{x:\tau(x)\subseteq I\}$. A nonempty label set $I$
+occurs as a signature because each label has a private point.
+The block containing $V_I$ is the base block for $I$.
+There are $E=m-7$ extra blocks and a budget $c=t-4$ of extra
+blocks per label, so $E\le3c$ implies $m\ge13$. The combined
+score of terminals other than $i$ is at least $m-a_i+2$
+where $a_i$ counts blocks of signature $\{i\}$, since two
+signatures meet both those terminals. Thus $a_i\ge3$, requiring
+at least two points of every singleton type.
+
+The verifier fixes two points of each singleton type and
+enumerates the remaining thirteen types as a multiset of
+nonempty label sets, up to permuting the three labels. Burnside's
+lemma gives $(27132+3\cdot756+2\cdot15)/6=4905$. The three
+contributions are $\binom{19}{6}$ for the identity and the
+coefficients of $x^{13}$ in $(1-x)^{-3}(1-x^2)^{-2}$
+and $(1-x)^{-1}(1-x^3)^{-2}$ for a transposition and a three-cycle.
+
+For a profile and score bound, let $C_I$ be the number of
+members of signature $I$. The baseline sum of distances
+is $B=\sum_{S\ne\varnothing}(|V_{I(S)}|-|S|)$.
+The earlier proof bounds the savings of extras of signature
+$I$ by $G_I(e)$ for any number $e$ of extra blocks, combining
+distance thresholds with Harris's inequality, including
+the refinement conditioning on a deepest extra union.
+The verifier lists the increments $G_I(j)-G_I(j-1)$ up to the
+capacity $\min(C_I-1,c)$ and, when $|I|>1$, up to
+$\lfloor(3c-E)/(|I|-1)\rfloor$. The latter follows by summing
+the three terminal budgets and subtracting $E$. The same
+increment bounds apply to any subcollection of the extras,
+because all other extra blocks can be merged into the base
+block without changing its union $V_I$ or the chosen extras.
+Let $A(h)$ be the sum of at most the $h$ largest positive increments
+over all signatures. This bounds the savings due to any
+subcollection of at most $h$ extras.
+
+\section{Intersecting residuals from two plays}
+
+\begin{lemma}\label{lem:pair}
+Fix a three-terminal profile and suppose $W^\circ\le U$
+in a counterexample. Suppose two reachable prefixes have
+residuals $R,R'$ of the same size $r\ge1$, sharing $j$ points.
+Then $h=2t-m+2^j-1\ge0$ and
+\[
+ B-A(h)-2\bigl(n(2^r-1)-r2^{r-1}\bigr)\le U.
+\]
+\end{lemma}
+
+\begin{proof}
+A block inactive in both plays has a distinct nonempty
+member in $R\cap R'$, so at most $2^j-1$ blocks are inactive
+in both. The sum of the two active counts is at most $2t$,
+and their union contains at least $m-(2^j-1)$ blocks.
+Therefore the number active in both is at most $h$.
+The active extra blocks in both plays can contribute savings
+at most $A(h)$ by the subcollection argument above.
+
+Every member of a block inactive in either play is a
+subset of $R$ or of $R'$, respectively. Its saving relative
+to $B$ is $|V_{I(S)}|-|U(S)|\le n-|S|$. The sum of these
+upper bounds over nonempty members is at most twice the sum
+over one $r$-point cube, namely $2(n(2^r-1)-r2^{r-1})$.
+Counting a member in both cubes twice can only increase the
+upper bound. Subtract the two savings bounds from $B$
+and use $W^\circ\le U$.
+\end{proof}
+
+In a counterexample, two reachable prefixes cannot cover
+$V$, because extending them to terminals would contradict
+$q=3$. Thus $j\ge1$. Lemma~\ref{lem:pair} gives a minimum
+permitted $j$ by scanning $1\le j\le r$. If none is permitted,
+no such residual can occur, since the lemma also applies
+to two copies of the same prefix. Otherwise call the least
+permitted value $a$.
+
+For an $s$-uniform family in which every two sets intersect
+in at least $a$ points, the complete intersection theorem
+of Ahlswede and Khachatrian~\cite{ak} bounds its cardinality by
+\[
+ \max_{i:\ a+2i\le n}
+ \ \sum_{b=a+i}^{\min(s,a+2i)}
+ \binom{a+2i}{b}\binom{n-a-2i}{s-b},
+ \qquad i\ge0.
+\]
+The formula counts the family of sets with at least $a+i$ points
+in a fixed core of size $a+2i$. When $a=s$ the bound is $1$,
+since different $s$-sets meet in fewer than $s$ points. When
+$2s-n\ge a$ all $s$-sets meet sufficiently, and the formula
+gives the full binomial count by taking the largest allowed core.
+For $a=1$ the program uses the equivalent uniform
+Erd\H{o}s--Ko--Rado bound from the earlier proof~\cite{seventeen},
+or the full count if $2s>n$.
+
+For each pair of a type profile and $13\le m\le1021$, let $k$
+be the least sufficient length, so a counterexample has
+$|T|\le k-3$ in every shattered pair. Initial ceilings for
+$W^\circ$ use the signature exclusions, uniform pairwise
+intersection counts, and the complementary-pair rank bound
+of the preceding proof. For every layer $d\le k-4$, the
+residuals from shattered pairs have size $r=n-d-1$ and
+are reachable, so Lemma~\ref{lem:pair} gives their minimum
+intersection $a$. Each residual allows at most $d+1$
+marked starts. Multiply the resulting bound on their
+count by $d+1$ and take the smaller of this and the original
+bound on that layer.
+
+At the top layer $d=k-3$, a shattered pair has a residual
+$Q$ of size $n-k+2$. Its nonempty empty-trace witness allows
+a further point, leaving an actual residual of size $r=n-k+1$.
+Two such $Q$ contain two actual residuals, so they share at
+least the minimum $a$ for this value of $r$.
+As before, each $Q$ accounts for at most $k-2$ starts.
+This gives an initial top-layer bound by the same theorem.
+The program adds the layer ceilings and may repeat the
+argument with this smaller upper bound $U$. Each replacement
+is valid by induction on the passes. It performs at most
+four passes per call.
+
+The program compares the resulting ceiling with the lower bound
+using nonnegative prices on the label budgets, as in the earlier proof.
+It needs the paired-residual calculation for $185{,}256$ pairs.
+The certificate checks all $649{,}761$ profile/block-count
+pairs passing the initial capacity screen. Every pair is
+excluded. Together with the analytic cases this proves the theorem.
+
+\section{Reproduction and acknowledgments}
+
+Compile with \texttt{c++ -std=c++20 -O3 verify.cpp -o verify}
+and run \texttt{./verify}. Compare the output with
+\texttt{certificate.txt}. The program uses exact integers.
+Zhang Weizhi initiated and directed the investigation.
+OpenAI Codex derived the bounds, adapted and ran the verifier,
+and drafted the materials. Independent human review has not
+been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F. Wiesner, \emph{Improved conjecture about partitions of the powerset without the empty set}, MathOverflow question 455120, 2023. \href{https://mathoverflow.net/questions/455120}{Question}.
+\bibitem{eighteen} W. Zhang, \emph{The eighteen-point case of Wiesner's powerset partition game}, 2026. \href{https://github.com/Thaumy810975/powerset-partition-game-eighteen/tree/72feb5c69e85a2730ff9a539d35d32009e19a4d5}{Proof and certificate}.
+\bibitem{fifteen} W. Zhang, \emph{The fifteen-point case and a sparse range for Wiesner's powerset partition game}, 2026. \href{https://github.com/Thaumy810975/powerset-partition-game-fifteen/tree/219bff827de1724b6216bf97916f84e7377ed2c4}{Proof and certificate}.
+\bibitem{seventeen} W. Zhang, \emph{The seventeen-point case of Wiesner's powerset partition game}, 2026. \href{https://github.com/Thaumy810975/powerset-partition-game-seventeen/tree/d9baa6a11cff199ae04b2951c36e6cb97f8a7d2f}{Proof and certificate}.
+\bibitem{bd} A. Brace and D. E. Daykin, \emph{A finite set covering theorem}, Bulletin of the Australian Mathematical Society 5 (1971), 197--202. \href{https://doi.org/10.1017/S0004972700047067}{DOI}.
+\bibitem{frankl} P. Frankl and N. Tokushige, \emph{On $r$-cross intersecting families of sets}, Combinatorics, Probability and Computing 20 (2011), 749--752. \href{https://doi.org/10.1017/S0963548311000289}{DOI}.
+\bibitem{ak} R. Ahlswede and L. H. Khachatrian, \emph{The complete intersection theorem for systems of finite sets}, European Journal of Combinatorics 18 (1997), 125--136. \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/122.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}
